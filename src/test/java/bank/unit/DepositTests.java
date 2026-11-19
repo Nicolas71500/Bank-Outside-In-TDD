@@ -26,4 +26,36 @@ class DepositTests {
         assertThat(result.error())
                 .isEqualTo("Deposit is not authorized in the past");
     }
+
+    @Test
+    void fail_for_a_inexistant_account() {
+        var depositUseCase = new DepositUseCase();
+
+        var result = depositUseCase.invoke(
+                new Deposit(
+                        UUID.randomUUID(),
+                        LocalDate.now(),
+                        1000
+                )
+        );
+
+        assertThat(result.error())
+                .isEqualTo("Account not found");
+    }
+
+    @Test
+    void fail_for_a_zero_euros_deposit() {
+        var depositUseCase = new DepositUseCase();
+
+        var result = depositUseCase.invoke(
+                new Deposit(
+                        UUID.randomUUID(),
+                        LocalDate.now(),
+                        0
+                )
+        );
+
+        assertThat(result.error())
+                .isEqualTo("Deposit must be greater than zero");
+    }
 }
