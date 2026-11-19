@@ -1,4 +1,4 @@
-package bank;
+package bank.requests;
 
 import java.time.LocalDate;
 import java.util.UUID;

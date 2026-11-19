@@ -1,5 +1,8 @@
 package bank;
 
+import bank.requests.Deposit;
+import bank.requests.PrintStatement;
+import bank.requests.Withdraw;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
