@@ -25,6 +25,7 @@ public class WithdrawUseCase {
         var account = accountRepository.find(withdraw.clientId());
 
         if (account.isEmpty()) return Result.failure("Account not found");
+        if (withdraw.amount() > account.get().balance()) return Result.failure("Insufficient funds");
         return Result.success(Unit.DEFAULT);
     }
 }

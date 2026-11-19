@@ -78,4 +78,21 @@ class WithDrawTest {
         assertThat(result.isSuccess())
                 .isTrue();
     }
+
+    @Test
+    void fail_with_insufficient_funds() {
+        var clientId = UUID.randomUUID();
+        accountRepository.exist(clientId);
+
+        var result = withdrawUseCase.invoke(
+                new Withdraw(
+                        clientId,
+                        LocalDate.now(),
+                        101
+                )
+        );
+
+        assertThat(result.error())
+                .isEqualTo("Insufficient funds");
+    }
 }

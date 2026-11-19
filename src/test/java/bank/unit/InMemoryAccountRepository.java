@@ -18,7 +18,7 @@ public class InMemoryAccountRepository implements AccountRepository {
     @Override
     public Optional<Account> find(UUID uuid) {
         if(clients.contains(uuid))
-            return Optional.of(new Account());
+            return Optional.of(new Account(100.0));
         return Optional.empty();
     }
 

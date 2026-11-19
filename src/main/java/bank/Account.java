@@ -1,4 +1,5 @@
 package bank;
 
-public class Account {
+public record Account(double balance) {
+
 }
