@@ -13,7 +13,15 @@ public class Result<T> {
         return new Result<>(null, error);
     }
 
+    public static <T> Result<T> success(T success) {
+        return new Result<>(success, null);
+    }
+
     public String error() {
         return error;
+    }
+
+    public boolean isSuccess() {
+        return success != null;
     }
 }

@@ -19,7 +19,7 @@ class AcceptanceTests {
 
     @BeforeEach
     void setup() {
-        depositUseCase = new DepositUseCase();
+        depositUseCase = new DepositUseCase(null);
         withDrawUseCase = new WithdrawUseCase();
         printStatementUseCase = new PrintStatementUseCase();
     }
