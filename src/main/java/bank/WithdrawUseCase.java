@@ -11,21 +11,24 @@ public class WithdrawUseCase {
     public WithdrawUseCase(AccountRepository accountRepository) {
         this.accountRepository = accountRepository;
     }
-
     public Result<Unit> invoke(Withdraw withdraw) {
-
         if (withdraw.date().isBefore(LocalDate.now())) {
-            return Result.failure("Un retrait n'est pas autorisé dans le passé");
+            return Result.failure("Withdraw is not authorized in the past");
         }
 
         if (withdraw.amount() <= 0) {
-            return Result.failure("Un retrait de 0 € n'est pas autorisé");
+            return Result.failure("Withdraw must be greater than zero");
         }
-
         var account = accountRepository.find(withdraw.clientId());
 
-        if (account.isEmpty()) return Result.failure("Account not found");
-        if (withdraw.amount() > account.get().balance()) return Result.failure("Insufficient funds");
+        if (account.isEmpty()) {
+            return Result.failure("Account not found");
+        }
+
+        if (account.get().balance() < withdraw.amount()) {
+            return Result.failure("Insufficient balance");
+        }
+
         return Result.success(Unit.DEFAULT);
     }
 }

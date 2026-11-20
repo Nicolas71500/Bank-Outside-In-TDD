@@ -3,26 +3,28 @@ package bank.unit;
 import bank.Account;
 import bank.AccountRepository;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
 public class InMemoryAccountRepository implements AccountRepository {
-    private final List<UUID> clients;
+    private Map<UUID, Account> accounts;
 
     public InMemoryAccountRepository() {
-        clients = new ArrayList<>();
+        accounts = new HashMap<>();
     }
 
     @Override
-    public Optional<Account> find(UUID uuid) {
-        if(clients.contains(uuid))
-            return Optional.of(new Account(100.0));
-        return Optional.empty();
+    public Optional<Account> find(UUID id) {
+        return Optional.ofNullable(accounts.get(id));
     }
 
     public void exist(UUID clientId) {
-        this.clients.add(clientId);
+        exist(clientId, 0);
+    }
+
+    public void exist(UUID clientId, double balance) {
+        accounts.put(clientId, new Account(balance));
     }
 }

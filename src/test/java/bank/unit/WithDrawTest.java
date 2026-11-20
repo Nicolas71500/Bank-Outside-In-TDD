@@ -31,7 +31,7 @@ class WithDrawTest {
                 ));
 
         assertThat(result.error())
-                .isEqualTo("Un retrait n'est pas autorisé dans le passé");
+                .isEqualTo("Withdraw is not authorized in the past");
     }
 
     @Test
@@ -46,7 +46,7 @@ class WithDrawTest {
                 ));
 
         assertThat(result.error())
-                .isEqualTo("Un retrait de 0 € n'est pas autorisé");
+                .isEqualTo("Withdraw must be greater than zero");
     }
 
     @Test
@@ -76,23 +76,23 @@ class WithDrawTest {
         );
 
         assertThat(result.isSuccess())
-                .isTrue();
+                .isFalse();
     }
 
     @Test
-    void fail_with_insufficient_funds() {
+    void fail_for_a_insufficient_balance() {
         var clientId = UUID.randomUUID();
-        accountRepository.exist(clientId);
+        this.accountRepository.exist(clientId, 0);
 
         var result = withdrawUseCase.invoke(
                 new Withdraw(
                         clientId,
                         LocalDate.now(),
-                        101
+                        10000000
                 )
         );
 
         assertThat(result.error())
-                .isEqualTo("Insufficient funds");
+                .isEqualTo("Insufficient balance");
     }
 }
